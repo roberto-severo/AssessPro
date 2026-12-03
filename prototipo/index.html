@@ -290,6 +290,22 @@ tbody tr.click:hover td{background:var(--surface-2)}
 .qgroup{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .qgroup-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--surface-2);font-weight:700;font-family:var(--f-display);font-size:.95rem}
 .inline-confirm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.82rem}
+.qfilters{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr auto;gap:10px;align-items:end}
+.qfilters .field label{font-size:.76rem;color:var(--muted);font-weight:600}
+.qgroup-h .row{gap:8px}
+.qitem .qt-btn{all:unset;cursor:pointer;display:block;font-weight:600;font-size:.93rem}
+.qitem .qt-btn:hover{color:var(--accent)}
+.qitem .qt-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.qitem.open{background:var(--surface-2)}
+.qdetail{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px}
+.qdetail .lang{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qdetail .lang .eyebrow{font-size:.68rem}
+.qdetail ol{margin:0;padding-left:20px;font-size:.86rem;display:flex;flex-direction:column;gap:3px}
+.qdetail .meta{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.qdetail .warnline{color:var(--warn)}
+.ibtn{min-width:32px;padding-left:8px;padding-right:8px}
+.toast .tbtn{margin-left:12px;background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit}
+.is-hidden{display:none!important}
 
 /* modal */
 .modal-bg{position:fixed;inset:0;background:rgba(8,18,20,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;
@@ -343,7 +359,11 @@ footer.foot{padding-block:36px 28px;font-size:.78rem;color:var(--muted)}
   .mail-box .btns{grid-column:1/-1}
   .plan-item{grid-template-columns:1fr;gap:4px}
   .qitem{grid-template-columns:28px 1fr}
-  .qitem .qa{grid-column:2}
+  .qitem .qa{grid-column:2;flex-wrap:wrap}
+  .qdetail{grid-template-columns:1fr}
+  .qfilters{grid-template-columns:1fr 1fr}
+  .qfilters .field:first-child{grid-column:1/-1}
+  .qgroup-h{flex-wrap:wrap}.qgroup-h .btn{white-space:nowrap}
   .card{padding:18px}
   .paper .pgrid{grid-template-columns:1fr}
   .ruler span{font-size:.66rem}
@@ -392,7 +412,7 @@ compTotal:'Total',compHard:'Técnicas',compSoft:'Comportamentais',compExp:'Exper
 pendingReview:'{n} pergunta(s) gerada(s) pela IA aguardando revisão',approveAll:'Marcar todas como revisadas',markReviewed:'Revisada',newAI:'Nova · IA',
 qFormNew:'Nova pergunta',qFormEdit:'Editar pergunta',fQPt:'Pergunta (português)',fQEn:'Pergunta (inglês)',fType:'Tipo',fCat:'Categoria',fCompPt:'Competência (português)',fCompEn:'Competência (inglês)',fLevel:'Nível',fOptsPt:'Opções (português)',fOptsEn:'Opções (inglês)',optsHint:'Uma opção por linha. Na escala, use duas linhas: rótulo mínimo e máximo.',
 genTitle:'Gerar perguntas com IA',genSub:'O Claude cria o questionário seguindo a composição aprovada: técnicas em dificuldade crescente, comportamentais situacionais, experiência e de 3 a 5 abertas.',genComps:'Competências principais',genCompsHint:'Separe por vírgula. A IA distribui as perguntas técnicas entre elas.',genQty:'Quantidade de perguntas',genReplace:'Substituir as perguntas atuais',generating:'Gerando perguntas…',genDone:'{n} perguntas geradas. Revise antes de publicar.',genNote:'No protótipo, a geração é simulada com modelos de pergunta. No produto, o Claude escreve perguntas específicas da profissão.',genBtn:'Gerar',
-publishPending:'Revise as perguntas pendentes antes de publicar.',published:'Profissão publicada para os candidatos',unpublished:'Profissão voltou para rascunho',noQuestions:'Nenhuma pergunta ainda. Gere com IA ou adicione manualmente.',qSaved:'Pergunta salva',qDeleted:'Pergunta excluída',confirmDelQ:'Excluir?',
+publishPending:'Revise as perguntas pendentes antes de publicar.',published:'Profissão publicada para os candidatos',unpublished:'Profissão voltou para rascunho',noQuestions:'Nenhuma pergunta ainda. Gere com IA ou adicione manualmente.',qSaved:'Pergunta salva',qDeleted:'Pergunta excluída',confirmDelQ:'Excluir?',manageQs:'Ver e editar perguntas',qSearchPh:'Buscar no enunciado ou competência',qfStage:'Etapa',qfType:'Tipo',qfLevel:'Nível',qfAll:'Todos',qfAllF:'Todas',qShown:'{n} de {t} pergunta(s)',qNone:'Nenhuma pergunta com esses filtros.',view:'Ver',hide:'Ocultar',dup:'Duplicar',moveUp:'Subir',moveDown:'Descer',undo:'Desfazer',qRestored:'Pergunta restaurada',qDuplicated:'Pergunta duplicada',addHere:'Adicionar nesta etapa',langPt:'Português',langEn:'Inglês',noOpts:'Resposta aberta, avaliada pela IA',scaleOpts:'Escala de 1 ({a}) a 5 ({b})',noTransl:'Sem tradução para o inglês',whyOn:'Pede justificativa opcional',sitYes:'Situacional',fStage:'Etapa e categoria',catOptHard:'Etapa 1 · Hard Skills: técnica',catOptExp:'Etapa 1 · Hard Skills: experiência',catOptSoft:'Etapa 2 · Soft Skills: comportamental',fSit:'Pergunta situacional ("Situação: ... Como você agiria?")',fSitHint:'Mostrada ao candidato como um caso, com a situação em destaque.',fWhyInfo:'Na etapa de Soft Skills, perguntas de escolha única pedem uma justificativa opcional.',errOpts:'Informe pelo menos 2 opções, uma por linha.',errScale:'Na escala, informe 2 linhas: rótulo mínimo e máximo.',errOptsEn:'O inglês precisa ter o mesmo número de opções do português ({n}).',publishedEditNote:'Esta profissão está publicada: mudanças nas perguntas valem para os próximos assessments.',qMoved:'Ordem atualizada',
 candsTitle:'Candidatos e resultados',search:'Buscar',searchPh:'Nome, e-mail ou empresa',allProfs:'Todas',allLevels:'Todos',allVerdicts:'Todas',fromD:'De',toD:'Até',exportBtn:'Exportar CSV',clear:'Limpar filtros',
 colCand:'Candidato',colCompany:'Empresa',colProf:'Profissão',colDate:'Data',colLevel:'Nível',colVerdict:'Qualificação',colAge:'Idade',colRole:'Cargo',nResults:'{n} resultado(s)',
 exportTitle:'Exportar candidatos',exportSub:'{n} linha(s) com os filtros atuais. No produto real, este botão baixa o arquivo .csv (abre no Excel).',copy:'Copiar CSV',copied:'CSV copiado',copyFail:'Não foi possível copiar. Selecione o texto e copie manualmente.',
@@ -436,7 +456,7 @@ compTotal:'Total',compHard:'Technical',compSoft:'Behavioral',compExp:'Experience
 pendingReview:'{n} AI-generated question(s) awaiting review',approveAll:'Mark all as reviewed',markReviewed:'Reviewed',newAI:'New · AI',
 qFormNew:'New question',qFormEdit:'Edit question',fQPt:'Question (Portuguese)',fQEn:'Question (English)',fType:'Type',fCat:'Category',fCompPt:'Skill (Portuguese)',fCompEn:'Skill (English)',fLevel:'Level',fOptsPt:'Options (Portuguese)',fOptsEn:'Options (English)',optsHint:'One option per line. For a scale, use two lines: minimum and maximum label.',
 genTitle:'Generate questions with AI',genSub:'Claude builds the questionnaire following the approved mix: technical questions of increasing difficulty, situational behavioral ones, experience, and 3 to 5 open-ended.',genComps:'Main skills',genCompsHint:'Separate with commas. AI spreads the technical questions across them.',genQty:'Number of questions',genReplace:'Replace current questions',generating:'Generating questions…',genDone:'{n} questions generated. Review them before publishing.',genNote:'In the prototype, generation is simulated with question templates. In the product, Claude writes questions specific to the profession.',genBtn:'Generate',
-publishPending:'Review the pending questions before publishing.',published:'Profession published to candidates',unpublished:'Profession moved back to draft',noQuestions:'No questions yet. Generate them with AI or add them manually.',qSaved:'Question saved',qDeleted:'Question deleted',confirmDelQ:'Delete?',
+publishPending:'Review the pending questions before publishing.',published:'Profession published to candidates',unpublished:'Profession moved back to draft',noQuestions:'No questions yet. Generate them with AI or add them manually.',qSaved:'Question saved',qDeleted:'Question deleted',confirmDelQ:'Delete?',manageQs:'View and edit questions',qSearchPh:'Search question text or skill',qfStage:'Stage',qfType:'Type',qfLevel:'Level',qfAll:'All',qfAllF:'All',qShown:'{n} of {t} question(s)',qNone:'No questions match these filters.',view:'View',hide:'Hide',dup:'Duplicate',moveUp:'Move up',moveDown:'Move down',undo:'Undo',qRestored:'Question restored',qDuplicated:'Question duplicated',addHere:'Add to this stage',langPt:'Portuguese',langEn:'English',noOpts:'Open answer, assessed by AI',scaleOpts:'Scale from 1 ({a}) to 5 ({b})',noTransl:'No English translation',whyOn:'Asks for optional reasoning',sitYes:'Situational',fStage:'Stage and category',catOptHard:'Stage 1 · Hard Skills: technical',catOptExp:'Stage 1 · Hard Skills: experience',catOptSoft:'Stage 2 · Soft Skills: behavioral',fSit:'Situational question ("Situation: ... What would you do?")',fSitHint:'Shown to the candidate as a case, with the situation highlighted.',fWhyInfo:'In the Soft Skills stage, single-choice questions ask for optional reasoning.',errOpts:'Enter at least 2 options, one per line.',errScale:'For a scale, enter 2 lines: minimum and maximum label.',errOptsEn:'English needs the same number of options as Portuguese ({n}).',publishedEditNote:'This profession is published: question changes apply to future assessments.',qMoved:'Order updated',
 candsTitle:'Candidates and results',search:'Search',searchPh:'Name, email or company',allProfs:'All',allLevels:'All',allVerdicts:'All',fromD:'From',toD:'To',exportBtn:'Export CSV',clear:'Clear filters',
 colCand:'Candidate',colCompany:'Company',colProf:'Profession',colDate:'Date',colLevel:'Level',colVerdict:'Qualification',colAge:'Age',colRole:'Job title',nResults:'{n} result(s)',
 exportTitle:'Export candidates',exportSub:'{n} row(s) with the current filters. In the real product this button downloads the .csv file (opens in Excel).',copy:'Copy CSV',copied:'CSV copied',copyFail:'Could not copy. Select the text and copy it manually.',
@@ -806,7 +826,7 @@ if(!S.eaTgAdded){[['ea',()=>({id:'ea',name:['Arquiteto Corporativo','Enterprise 
   EA_TG_PEOPLE.forEach((p,i)=>{if(!S.accounts.some(a=>a.email===p[1]))S.accounts.push({name:p[0],email:p[1],password:'demo123',company:p[2],role:p[3],age:p[4],linkedin:'linkedin.com/in/'+p[1].split('@')[0].replace('.','-')});if(!S.attempts.some(a=>a.email===p[1]))S.attempts.push({id:'et'+(i+1),email:p[1],profId:p[5],date:p[6],level:p[7],answers:null,sample:true})});
   S.eaTgAdded=true;S.qid=_qid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 if(!S.softStage){addSoftStage();S.softStage=true;S.qid=_qid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-let UI={modal:null,errors:{},showMap:false,confirmDel:null,confirmQ:null,finishWarn:false,toast:null,anStep:0};
+let UI={modal:null,errors:{},showMap:false,confirmDel:null,confirmQ:null,finishWarn:false,toast:null,anStep:0,qf:{q:'',cat:'',type:'',level:''},openQ:{}};
 function save(){S.qid=_qid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ============ utils ============ */
@@ -828,8 +848,8 @@ const typeName=ty=>t({single:'typeSingle',multi:'typeMulti',scale:'typeScale',op
 const catName=c=>t({hard:'catHard',soft:'catSoft',exp:'catExp'}[c]);
 const stageOf=q=>q.cat==='soft'?2:1;
 function orderQs(qs){const o={hard:0,exp:1,soft:2};return qs.slice().sort((a,b)=>o[a.cat]-o[b.cat])}
-function toast(msg){UI.toast=msg;renderToast();clearTimeout(toast._t);toast._t=setTimeout(()=>{UI.toast=null;renderToast()},2600)}
-function renderToast(){let el=document.getElementById('toast');if(!UI.toast){el&&el.remove();return}if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=UI.toast}
+function toast(msg,act){UI.toast=msg;UI.toastAct=act||null;renderToast();clearTimeout(toast._t);toast._t=setTimeout(()=>{UI.toast=null;UI.toastAct=null;renderToast()},act?6000:2600)}
+function renderToast(){let el=document.getElementById('toast');if(!UI.toast){el&&el.remove();return}if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=UI.toast;if(UI.toastAct){const b=document.createElement('button');b.className='tbtn';b.type='button';b.dataset.a=UI.toastAct[1];b.textContent=UI.toastAct[0];el.appendChild(b)}}
 function go(view){S.view=view;UI.errors={};UI.finishWarn=false;save();render();window.scrollTo(0,0)}
 function isAnswered(q,a){if(a==null)return false;if(q.type==='multi')return a.length>0;if(q.type==='open')return String(a).trim().length>0;return true}
 
@@ -1073,24 +1093,39 @@ function vAdminReport(){
 function vProfs(){
   return `<section class="stack" style="gap:16px"><div class="row" style="justify-content:space-between"><div><h2>${t('profsTitle')}</h2><p class="muted">${t('profsSub')}</p></div><button class="btn primary" data-a="modal" data-v="prof">+ ${t('newProf')}</button></div>
   <div class="tbl-wrap"><table><thead><tr><th>${t('colName')}</th><th>${t('colStatus')}</th><th>${t('colQuestions')}</th><th>${t('colRef')}</th><th>${t('colActions')}</th></tr></thead><tbody>
-  ${S.professions.map(p=>{const pend=p.questions.filter(q=>!q.reviewed).length;return `<tr><td><b>${esc(L(p.name))}</b><div class="small muted">${esc(L(p.desc)).slice(0,70)}</div></td><td>${p.status==='published'?`<span class="chip good">${t('stPublished')}</span>`:`<span class="chip">${t('stDraft')}</span>`}</td><td class="num">${p.questions.length}${pend?` <span class="chip signal">${pend} ${t('newAI')}</span>`:''}</td><td>${lvPill(p.ref)}</td>
-  <td>${UI.confirmDel===p.id?`<span class="inline-confirm">${t('confirmDelete')} <button class="btn sm danger" data-a="delProf" data-v="${p.id}">${t('del')}</button><button class="btn sm ghost" data-a="cancelDel">${t('cancel')}</button></span>`:`<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm primary" data-a="editProf" data-v="${p.id}">${t('editQuestions')}</button><button class="btn sm" data-a="modal" data-v="prof" data-id="${p.id}">${t('edit')}</button><button class="btn sm ghost" data-a="askDel" data-v="${p.id}" aria-label="${t('del')}">${t('del')}</button></div>`}</td></tr>`}).join('')}
+  ${S.professions.map(p=>{const pend=p.questions.filter(q=>!q.reviewed).length;return `<tr><td><button class="linkbtn" data-a="editProf" data-v="${p.id}"><b>${esc(L(p.name))}</b></button><div class="small muted">${esc(L(p.desc)).slice(0,70)}</div></td><td>${p.status==='published'?`<span class="chip good">${t('stPublished')}</span>`:`<span class="chip">${t('stDraft')}</span>`}</td><td class="num">${p.questions.length}${pend?` <span class="chip signal">${pend} ${t('newAI')}</span>`:''}</td><td>${lvPill(p.ref)}</td>
+  <td>${UI.confirmDel===p.id?`<span class="inline-confirm">${t('confirmDelete')} <button class="btn sm danger" data-a="delProf" data-v="${p.id}">${t('del')}</button><button class="btn sm ghost" data-a="cancelDel">${t('cancel')}</button></span>`:`<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm primary" data-a="editProf" data-v="${p.id}">${t('manageQs')}</button><button class="btn sm" data-a="modal" data-v="prof" data-id="${p.id}">${t('edit')}</button><button class="btn sm ghost" data-a="askDel" data-v="${p.id}" aria-label="${t('del')}">${t('del')}</button></div>`}</td></tr>`}).join('')}
   </tbody></table></div></section>`;
 }
 function mixChip(label,val,ok,target){return `<span class="chip ${ok?'good':'warn'}">${label}: <b class="num">${val}</b>${target?` <span style="opacity:.75">(${t('target',{t:target})})</span>`:''}</span>`}
+function qMatches(q){const f=UI.qf;if(f.cat&&q.cat!==f.cat)return false;if(f.type&&(f.type==='sit'?!q.sit:(q.type!==f.type||q.sit)))return false;if(f.level&&String(q.level)!==f.level)return false;
+  if(f.q){const n=f.q.toLowerCase();const hay=[q.q[0],q.q[1],q.comp[0],q.comp[1]].concat(q.opts.flat()).join(' ').toLowerCase();if(!hay.includes(n))return false}return true}
+function qDetail(q,p){const stage=stageOf(q);
+  const col=(k,lab)=>{const opts=q.type==='open'?`<p class="small muted">${t('noOpts')}</p>`:q.type==='scale'?`<p class="small">${esc(t('scaleOpts',{a:q.opts[0]?q.opts[0][k]:'',b:q.opts[1]?q.opts[1][k]:''}))}</p>`:`<ol>${q.opts.map(o=>`<li>${esc(o[k])}</li>`).join('')}</ol>`;
+    return `<div class="lang"><span class="eyebrow">${lab}</span><p style="font-weight:600">${esc(q.q[k])}</p>${opts}<p class="small muted">${t('fCompPt').split(' (')[0]}: ${esc(q.comp[k])}</p></div>`};
+  const meta=[`${t('stageN',{i:stage})} · ${stage===2?t('stage2Name'):t('stage1Name')}`,catName(q.cat),q.sit?t('sitYes'):typeName(q.type),t('levelTag',{n:q.level})+' · '+lvName(q.level)];
+  if(stage===2&&q.type==='single')meta.push(t('whyOn'));
+  return `<div class="qdetail">${col(0,t('langPt'))}${col(1,t('langEn'))}<div class="meta">${meta.map(m=>`<span class="chip">${esc(m)}</span>`).join('')}${q.q[1]===q.q[0]?`<span class="chip warn">${t('noTransl')}</span>`:''}</div></div>`}
 function vProfEditor(){
   const p=prof(S.editProf);if(!p){S.editProf=null;return vProfs()}
   const qs=p.questions;const n=qs.length;const c=k=>qs.filter(q=>q.cat===k).length;const open=qs.filter(q=>q.type==='open'&&q.cat!=='soft').length;const sitN=qs.filter(q=>q.cat==='soft'&&q.type==='open').length;const closed=n-open-sitN;
-  const pend=qs.filter(q=>!q.reviewed).length;
-  const groups=['hard','exp','soft'].map(cat=>{const g=qs.filter(q=>q.cat===cat);if(!g.length)return'';return `<div class="qgroup"><div class="qgroup-h"><span>${t('stageN',{i:cat==='soft'?2:1})} · ${catName(cat)}</span><span class="chip num">${g.length}</span></div>
-    ${g.map(q=>{const idx=orderQs(qs).indexOf(q)+1;const optsTxt=q.type==='scale'?`1 = ${L(q.opts[0])} · 5 = ${L(q.opts[1])}`:q.opts.map(o=>L(o)).join(' · ');return `<div class="qitem ${q.reviewed?'':'pending'}"><span class="qn num">${idx}</span><div style="min-width:0"><div class="qt">${esc(L(q.q))}</div>${optsTxt?`<div class="qo">${esc(optsTxt)}</div>`:''}<div class="tags"><span class="chip mono">${typeName(q.type)}</span><span class="chip">${esc(L(q.comp))}</span><span class="chip">${t('levelTag',{n:q.level})} · ${esc(lvName(q.level))}</span>${q.reviewed?'':`<span class="chip signal">${t('newAI')}</span>`}</div></div>
-    <div class="row qa" style="gap:6px">${q.reviewed?'':`<button class="btn sm" data-a="reviewQ" data-v="${q.id}">✓ ${t('markReviewed')}</button>`}<button class="btn sm" data-a="modal" data-v="q" data-id="${q.id}">${t('edit')}</button>${UI.confirmQ===q.id?`<button class="btn sm danger" data-a="delQ" data-v="${q.id}">${t('confirmDelQ')}</button>`:`<button class="btn sm ghost" data-a="askDelQ" data-v="${q.id}">${t('del')}</button>`}</div></div>`}).join('')}</div>`}).join('');
+  const pend=qs.filter(q=>!q.reviewed).length;const ordered=orderQs(qs);const shown=qs.filter(qMatches).length;const f=UI.qf;
+  const groups=['hard','exp','soft'].map(cat=>{const all=qs.filter(q=>q.cat===cat);const g=all.filter(qMatches);if(!g.length)return'';return `<div class="qgroup"><div class="qgroup-h"><span>${t('stageN',{i:cat==='soft'?2:1})} · ${catName(cat)}</span><span class="row"><button class="btn sm ghost" data-a="modal" data-v="q" data-cat="${cat}">+ ${t('addHere')}</button><span class="chip num">${g.length===all.length?all.length:g.length+'/'+all.length}</span></span></div>
+    ${g.map(q=>{const idx=ordered.indexOf(q)+1;const pos=all.indexOf(q);const isOpen=!!UI.openQ[q.id];const optsTxt=q.type==='scale'?`1 = ${L(q.opts[0])} · 5 = ${L(q.opts[1])}`:q.opts.map(o=>L(o)).join(' · ');return `<div class="qitem ${q.reviewed?'':'pending'} ${isOpen?'open':''}" id="qi_${q.id}"><span class="qn num">${idx}</span><div style="min-width:0"><button class="qt-btn" data-a="toggleQ" data-v="${q.id}" aria-expanded="${isOpen}">${esc(L(q.q))}</button>${optsTxt&&!isOpen?`<div class="qo">${esc(optsTxt)}</div>`:''}<div class="tags"><span class="chip mono">${q.sit?t('sitYes'):typeName(q.type)}</span><span class="chip">${esc(L(q.comp))}</span><span class="chip">${t('levelTag',{n:q.level})} · ${esc(lvName(q.level))}</span>${q.reviewed?'':`<span class="chip signal">${t('newAI')}</span>`}</div></div>
+    <div class="row qa" style="gap:6px">${q.reviewed?'':`<button class="btn sm" data-a="reviewQ" data-v="${q.id}">✓ ${t('markReviewed')}</button>`}<button class="btn sm ghost" data-a="toggleQ" data-v="${q.id}">${isOpen?t('hide'):t('view')}</button><button class="btn sm" data-a="modal" data-v="q" data-id="${q.id}">${t('edit')}</button><button class="btn sm ghost" data-a="dupQ" data-v="${q.id}">${t('dup')}</button><button class="btn sm ghost ibtn" data-a="moveQ" data-v="${q.id}" data-dir="-1" ${pos===0?'disabled':''} aria-label="${t('moveUp')}" title="${t('moveUp')}">↑</button><button class="btn sm ghost ibtn" data-a="moveQ" data-v="${q.id}" data-dir="1" ${pos===all.length-1?'disabled':''} aria-label="${t('moveDown')}" title="${t('moveDown')}">↓</button>${UI.confirmQ===q.id?`<span class="inline-confirm"><button class="btn sm danger" data-a="delQ" data-v="${q.id}">${t('confirmDelQ')}</button><button class="btn sm ghost" data-a="cancelDelQ">${t('cancel')}</button></span>`:`<button class="btn sm ghost" data-a="askDelQ" data-v="${q.id}">${t('del')}</button>`}</div>${isOpen?qDetail(q,p):''}</div>`}).join('')}</div>`}).join('');
+  const filters=n?`<div class="card qfilters">${fld('qf_s',t('search'),{value:f.q,ph:t('qSearchPh'),extra:'data-qfilter="q"'})}
+    <div class="field"><label for="qf_c">${t('qfStage')}</label><select class="input" id="qf_c" data-qfilter="cat"><option value="">${t('qfAllF')}</option>${[['hard','catOptHard'],['exp','catOptExp'],['soft','catOptSoft']].map(o=>`<option value="${o[0]}" ${f.cat===o[0]?'selected':''}>${t(o[1])}</option>`).join('')}</select></div>
+    <div class="field"><label for="qf_t">${t('qfType')}</label><select class="input" id="qf_t" data-qfilter="type"><option value="">${t('qfAll')}</option>${['single','multi','scale','open'].map(o=>`<option value="${o}" ${f.type===o?'selected':''}>${typeName(o)}</option>`).join('')}<option value="sit" ${f.type==='sit'?'selected':''}>${t('sitYes')}</option></select></div>
+    <div class="field"><label for="qf_l">${t('qfLevel')}</label><select class="input" id="qf_l" data-qfilter="level"><option value="">${t('qfAll')}</option>${[1,2,3,4,5].map(l=>`<option value="${l}" ${f.level===String(l)?'selected':''}>${l} · ${lvName(l)}</option>`).join('')}</select></div>
+    <div class="field"><span class="small muted num" style="padding-bottom:10px">${t('qShown',{n:shown,t:n})}</span>${(f.q||f.cat||f.type||f.level)?`<button class="linkbtn small" data-a="clearQf">${t('clear')}</button>`:''}</div></div>`:'';
   return `<section class="stack" style="gap:16px"><button class="btn sm ghost" data-a="closeEditor" style="align-self:flex-start">← ${t('profsTitle')}</button>
   <div class="row" style="justify-content:space-between;align-items:flex-start"><div class="stack" style="gap:6px"><div class="row" style="gap:8px"><h2>${esc(L(p.name))}</h2>${p.status==='published'?`<span class="chip good">${t('stPublished')}</span>`:`<span class="chip">${t('stDraft')}</span>`}</div><p class="muted small">${esc(L(p.desc))} · ${t('refLevelShort',{l:lvName(p.ref)})}</p></div>
   <div class="row" style="gap:8px"><button class="btn" data-a="modal" data-v="gen">✦ ${t('genAI')}</button><button class="btn" data-a="modal" data-v="q">+ ${t('addQ')}</button>${p.status==='published'?`<button class="btn" data-a="unpublish">${t('unpublish')}</button>`:`<button class="btn primary" data-a="publish" ${n?'':'disabled'}>${t('publish')}</button>`}</div></div>
   ${n?`<div class="mix">${mixChip(t('compTotal'),n,n>=25&&n<=35,'25–35')}${mixChip(t('compHard'),c('hard'),c('hard')>=12&&c('hard')<=18,'~15')}${mixChip(t('compSoft'),c('soft'),c('soft')>=8&&c('soft')<=14,'~12')}${mixChip(t('compExp'),c('exp'),c('exp')>=3&&c('exp')<=5,'~4')}${mixChip(t('compOpen'),open,open>=2&&open<=5,'2–5')}${mixChip(t('compSit'),sitN,sitN>=3&&sitN<=7,'3–7')}${mixChip(t('compClosed'),Math.round(closed/n*100)+'%',true,'')}</div>`:''}
+  ${p.status==='published'&&n?`<div class="alert info">${t('publishedEditNote')}</div>`:''}
   ${pend?`<div class="alert signal row" style="justify-content:space-between"><span>${t('pendingReview',{n:pend})}</span><button class="btn sm demo" data-a="approveAll">${t('approveAll')}</button></div>`:''}
-  ${n?groups:`<div class="empty stack" style="align-items:center"><span>${t('noQuestions')}</span><button class="btn primary" data-a="modal" data-v="gen">✦ ${t('genAI')}</button></div>`}</section>`;
+  ${filters}
+  ${n?(shown?groups:`<div class="empty">${t('qNone')}</div>`):`<div class="empty stack" style="align-items:center"><span>${t('noQuestions')}</span><button class="btn primary" data-a="modal" data-v="gen">✦ ${t('genAI')}</button></div>`}</section>`;
 }
 
 /* ============ modals ============ */
@@ -1116,13 +1151,15 @@ function modal(){
     body=`<form class="form" data-f="prof" id="profForm" novalidate>${fld('pf_npt',t('fNamePt'),{req:1,value:p.name[0]})}${fld('pf_nen',t('fNameEn'),{req:1,value:p.name[1]})}${fld('pf_dpt',t('fDescPt'),{textarea:1,full:1,value:p.desc[0]})}${fld('pf_den',t('fDescEn'),{textarea:1,full:1,value:p.desc[1]})}${fld('pf_ref',t('fRef'),{select:[1,2,3,4,5].map(l=>[l,l+' · '+lvName(l)]),value:p.ref,hint:t('fRefHint'),full:1})}</form>`;
     foot=`<button class="btn" data-a="closeModal">${t('cancel')}</button><button class="btn primary" type="submit" form="profForm">${t('save')}</button>`;
   } else if(m.type==='q'){
-    const p=prof(S.editProf);const q=m.id?p.questions.find(x=>x.id===m.id):{cat:'hard',type:'single',level:1,comp:['',''],q:['',''],opts:[]};title=m.id?t('qFormEdit'):t('qFormNew');wide=true;
+    const p=prof(S.editProf);const q=m.id?p.questions.find(x=>x.id===m.id):{cat:m.cat||'hard',type:'single',level:1,comp:['',''],q:['',''],opts:[]};title=m.id?t('qFormEdit'):t('qFormNew');wide=true;
     body=`<form class="form" data-f="q" id="qForm" novalidate>${fld('qf_qpt',t('fQPt'),{textarea:1,full:1,req:1,value:q.q[0]})}${fld('qf_qen',t('fQEn'),{textarea:1,full:1,value:q.q[1]})}
     ${fld('qf_type',t('fType'),{select:[['single',t('typeSingle')],['multi',t('typeMulti')],['scale',t('typeScale')],['open',t('typeOpen')]],value:q.type})}
-    ${fld('qf_cat',t('fCat'),{select:[['hard',t('catHard')],['soft',t('catSoft')],['exp',t('catExp')]],value:q.cat})}
+    ${fld('qf_cat',t('fStage'),{select:[['hard',t('catOptHard')],['exp',t('catOptExp')],['soft',t('catOptSoft')]],value:q.cat})}
+    <label class="check full ${q.cat==='soft'&&q.type==='open'?'':'is-hidden'}" id="qf_sitWrap"><input type="checkbox" id="qf_sit" ${q.sit?'checked':''}><span>${t('fSit')}<br><span class="small muted">${t('fSitHint')}</span></span></label>
+    <p class="small muted full ${q.cat==='soft'&&q.type==='single'?'':'is-hidden'}" id="qf_whyInfo">${t('fWhyInfo')}</p>
     ${fld('qf_cpt',t('fCompPt'),{value:q.comp[0]})}${fld('qf_cen',t('fCompEn'),{value:q.comp[1]})}
     ${fld('qf_level',t('fLevel'),{select:[1,2,3,4,5].map(l=>[l,l+' · '+lvName(l)]),value:q.level,full:1})}
-    ${fld('qf_opt',t('fOptsPt'),{textarea:1,value:q.opts.map(o=>o[0]).join('\n'),hint:t('optsHint')})}${fld('qf_oen',t('fOptsEn'),{textarea:1,value:q.opts.map(o=>o[1]).join('\n')})}</form>`;
+    <div class="full form ${q.type==='open'?'is-hidden':''}" id="qf_optsWrap" style="padding:0">${fld('qf_opt',t('fOptsPt'),{textarea:1,value:q.opts.map(o=>o[0]).join('\n'),hint:t('optsHint')})}${fld('qf_oen',t('fOptsEn'),{textarea:1,value:q.opts.map(o=>o[1]).join('\n')})}</div></form>`;
     foot=`<button class="btn" data-a="closeModal">${t('cancel')}</button><button class="btn primary" type="submit" form="qForm">${t('save')}</button>`;
   } else if(m.type==='gen'){
     const p=prof(S.editProf);title=t('genTitle');
@@ -1287,7 +1324,7 @@ const A={
     const at={id:'a'+Date.now(),email:S.user.email,profId:p.id,date:today(),level:base,answers:z.answers};S.attempts.push(at);S.reportId=at.id;S.quiz=null;UI.showMap=false;go('analyzing');runAnalyzing()},
   openReport:d=>{S.reportId=d.v;go('report')},
   retake:d=>{S.quiz={profId:d.v,idx:0,answers:{},email:S.user.email};go('quiz')},
-  modal:d=>{UI.modal={type:d.v,id:d.id};render()},
+  modal:d=>{UI.modal={type:d.v,id:d.id,cat:d.cat};UI.errors={};render()},
   closeModal:()=>{UI.modal=null;render()},
   bgClose:(d,el,e)=>{if(e.target===el){UI.modal=null;render()}},
   copyCsv:()=>{const txt=document.getElementById('csvText').textContent;try{navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>{selectCsv();toast(t('copyFail'))})}catch(e){selectCsv();toast(t('copyFail'))}},
@@ -1296,12 +1333,17 @@ const A={
   adminReport:d=>{S.adminReportId=d.v;save();render();window.scrollTo(0,0)},
   closeAdminReport:()=>{S.adminReportId=null;save();render()},
   clearFilters:()=>{S.filters={q:'',prof:'',lvl:'',ver:'',from:'',to:''};save();render()},
-  editProf:d=>{S.editProf=d.v;UI.confirmQ=null;save();render();window.scrollTo(0,0)},
+  editProf:d=>{S.editProf=d.v;UI.confirmQ=null;UI.qf={q:'',cat:'',type:'',level:''};UI.openQ={};save();render();window.scrollTo(0,0)},
   closeEditor:()=>{S.editProf=null;save();render()},
   askDel:d=>{UI.confirmDel=d.v;render()},cancelDel:()=>{UI.confirmDel=null;render()},
   delProf:d=>{S.professions=S.professions.filter(p=>p.id!==d.v);UI.confirmDel=null;save();render();toast(t('profDeleted'))},
-  askDelQ:d=>{UI.confirmQ=d.v;render()},
-  delQ:d=>{const p=prof(S.editProf);p.questions=p.questions.filter(q=>q.id!==d.v);UI.confirmQ=null;save();render();toast(t('qDeleted'))},
+  askDelQ:d=>{UI.confirmQ=d.v;render()},cancelDelQ:()=>{UI.confirmQ=null;render()},
+  delQ:d=>{const p=prof(S.editProf);const i=p.questions.findIndex(q=>q.id===d.v);if(i<0)return;UI.lastDel={profId:p.id,q:p.questions[i],i};p.questions.splice(i,1);UI.confirmQ=null;save();render();toast(t('qDeleted'),[t('undo'),'undoDelQ'])},
+  undoDelQ:()=>{const x=UI.lastDel;if(!x)return;const p=prof(x.profId);if(!p)return;p.questions.splice(Math.min(x.i,p.questions.length),0,x.q);UI.lastDel=null;save();render();toast(t('qRestored'))},
+  toggleQ:d=>{UI.openQ[d.v]=!UI.openQ[d.v];render()},
+  dupQ:d=>{const p=prof(S.editProf);const i=p.questions.findIndex(q=>q.id===d.v);const c=JSON.parse(JSON.stringify(p.questions[i]));c.id='q'+(++_qid);c.reviewed=true;p.questions.splice(i+1,0,c);UI.openQ[c.id]=true;save();render();toast(t('qDuplicated'));const el=document.getElementById('qi_'+c.id);el&&el.scrollIntoView({block:'center'})},
+  moveQ:d=>{const p=prof(S.editProf);const qs=p.questions;const i=qs.findIndex(q=>q.id===d.v);const dir=+d.dir;let j=i+dir;while(j>=0&&j<qs.length&&qs[j].cat!==qs[i].cat)j+=dir;if(j<0||j>=qs.length)return;[qs[i],qs[j]]=[qs[j],qs[i]];save();render();const b=document.querySelector(`#qi_${d.v} [data-a="moveQ"][data-dir="${d.dir}"]`)||document.querySelector(`#qi_${d.v} .qt-btn`);b&&b.focus()},
+  clearQf:()=>{UI.qf={q:'',cat:'',type:'',level:''};render()},
   reviewQ:d=>{const q=prof(S.editProf).questions.find(x=>x.id===d.v);q.reviewed=true;save();render()},
   approveAll:()=>{prof(S.editProf).questions.forEach(q=>q.reviewed=true);save();render()},
   publish:()=>{const p=prof(S.editProf);if(p.questions.some(q=>!q.reviewed)){toast(t('publishPending'));return}p.status='published';save();render();toast(t('published'))},
@@ -1325,13 +1367,18 @@ const F={
     if(!p){p={id:'p'+Date.now(),status:'draft',questions:[]};S.professions.push(p)}
     p.name=[v('pf_npt'),v('pf_nen')];p.desc=[v('pf_dpt'),v('pf_den')||v('pf_dpt')];p.ref=+v('pf_ref');
     UI.modal=null;UI.errors={};if(!m.id)S.editProf=p.id;save();render();toast(t('profSaved'))},
-  q:f=>{const v=id=>f.querySelector('#'+id).value.trim();if(!v('qf_qpt')){UI.errors={qf_qpt:t('errRequired')};render();return}
+  q:f=>{const v=id=>f.querySelector('#'+id).value.trim();
+    const type=v('qf_type');const op=v('qf_opt').split('\n').map(s=>s.trim()).filter(Boolean);const oe=v('qf_oen').split('\n').map(s=>s.trim()).filter(Boolean);
+    const e={};if(!v('qf_qpt'))e.qf_qpt=t('errRequired');
+    if(type==='single'||type==='multi'){if(op.length<2)e.qf_opt=t('errOpts')}else if(type==='scale'&&op.length!==2)e.qf_opt=t('errScale');
+    if(type!=='open'&&oe.length&&oe.length!==op.length)e.qf_oen=t('errOptsEn',{n:op.length});
+    if(Object.keys(e).length){const keep={};['qf_qpt','qf_qen','qf_type','qf_cat','qf_cpt','qf_cen','qf_level','qf_opt','qf_oen'].forEach(k=>keep[k]=f.querySelector('#'+k).value);keep.qf_sit=f.querySelector('#qf_sit').checked;UI.errors=e;render();
+      for(const k in keep){const el=document.getElementById(k);if(!el)continue;if(el.type==='checkbox')el.checked=keep[k];else el.value=keep[k]}syncQForm();const first=document.getElementById(Object.keys(e)[0]);first&&first.focus();return}
     const p=prof(S.editProf);const m=UI.modal;let q=m.id?p.questions.find(x=>x.id===m.id):null;
     if(!q){q={id:'q'+(++_qid),reviewed:true};p.questions.push(q)}
-    const type=v('qf_type');const op=v('qf_opt').split('\n').map(s=>s.trim()).filter(Boolean);const oe=v('qf_oen').split('\n').map(s=>s.trim());
     q.q=[v('qf_qpt'),v('qf_qen')||v('qf_qpt')];q.type=type;q.cat=v('qf_cat');q.comp=[v('qf_cpt')||'—',v('qf_cen')||v('qf_cpt')||'—'];q.level=+v('qf_level');
-    q.opts=type==='open'?[]:op.map((o,i)=>[o,oe[i]||o]);if(type==='scale'&&q.opts.length<2)q.opts=S5('Baixo','Low','Alto','High');q.reviewed=true;
-    UI.modal=null;UI.errors={};save();render();toast(t('qSaved'))},
+    q.opts=type==='open'?[]:op.map((o,i)=>[o,oe[i]||o]);q.sit=q.cat==='soft'&&type==='open'&&f.querySelector('#qf_sit').checked;if(!q.sit)delete q.sit;q.reviewed=true;UI.openQ[q.id]=true;
+    UI.modal=null;UI.errors={};save();render();toast(t('qSaved'));const el=document.getElementById('qi_'+q.id);el&&el.scrollIntoView({block:'center'})},
   gen:f=>{const comps=f.querySelector('#gn_comps').value.split(',').map(s=>s.trim()).filter(Boolean);const n=Math.max(25,Math.min(35,+f.querySelector('#gn_qty').value||28));
     const rep=f.querySelector('#gn_replace');const replace=rep?rep.checked:true;const p=prof(S.editProf);
     UI.modal={type:'gen',loading:true};render();
@@ -1347,8 +1394,14 @@ function onAns(e){const el=e.target;if(el.dataset.why&&S.quiz){S.quiz.answers[el
   save();const qs=orderQs(prof(S.quiz.profId).questions);const pct=Math.round(qs.filter(x=>isAnswered(x,S.quiz.answers[x.id])).length/qs.length*100);const bar=document.querySelector('.progress i');if(bar)bar.style.width=pct+'%'}
 let fT;
 function onFilter(e){const el=e.target;if(!el.dataset.filter)return;S.filters[el.dataset.filter]=el.value;save();const id=el.id;const pos=el.selectionStart;clearTimeout(fT);fT=setTimeout(()=>{render();const n=document.getElementById(id);if(n){n.focus();try{if(pos!=null)n.setSelectionRange(pos,pos)}catch(_){}}},el.tagName==='INPUT'&&el.type==='text'?200:0)}
-document.addEventListener('input',e=>{onAns(e);if(e.target.dataset.filter&&e.target.type==='text')onFilter(e)});
-document.addEventListener('change',e=>{if(e.target.dataset.filter&&e.target.type!=='text')onFilter(e);if(e.target.dataset.ans&&e.target.type!=='textarea')onAns(e)});
+let qfT;
+function onQFilter(e){const el=e.target;UI.qf[el.dataset.qfilter]=el.value;const id=el.id;const pos=el.selectionStart;clearTimeout(qfT);qfT=setTimeout(()=>{render();const n=document.getElementById(id);if(n){n.focus();try{if(pos!=null&&n.type==='text')n.setSelectionRange(pos,pos)}catch(_){}}},el.tagName==='INPUT'?200:0)}
+function syncQForm(){const ty=document.getElementById('qf_type'),ca=document.getElementById('qf_cat');if(!ty||!ca)return;
+  document.getElementById('qf_optsWrap').classList.toggle('is-hidden',ty.value==='open');
+  document.getElementById('qf_sitWrap').classList.toggle('is-hidden',!(ca.value==='soft'&&ty.value==='open'));
+  document.getElementById('qf_whyInfo').classList.toggle('is-hidden',!(ca.value==='soft'&&ty.value==='single'))}
+document.addEventListener('input',e=>{onAns(e);if(e.target.dataset.filter&&e.target.type==='text')onFilter(e);if(e.target.dataset.qfilter&&e.target.tagName==='INPUT')onQFilter(e)});
+document.addEventListener('change',e=>{if(e.target.dataset.filter&&e.target.type!=='text')onFilter(e);if(e.target.dataset.qfilter&&e.target.tagName==='SELECT')onQFilter(e);if(e.target.id==='qf_type'||e.target.id==='qf_cat')syncQForm();if(e.target.dataset.ans&&e.target.type!=='textarea')onAns(e)});
 
 if(location.hash==='#admin'){S.view=S.admin?'admin':'adminLogin'}
 if(S.view==='analyzing'){S.view='report'}
